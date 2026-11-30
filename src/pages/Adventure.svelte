@@ -24,10 +24,10 @@
 {:else}
   <h2>🗺️ Learn a song: {LANGS.find((g) => g.id === lang)?.title}</h2>
   <Pip>
-    {#if progress.totalStars() === 0}
+    {#if progress.earned() === 0}
       Hi, I'm Pip! I'm a little mouse who lives inside a piano. My friends all need songs. Will you help me learn them?
     {:else}
-      Welcome back! You have {progress.totalStars()} stars. Where shall we go next?
+      Welcome back! You have {progress.balance()} stars. Where shall we go next?
     {/if}
   </Pip>
   {#if !progress.saving}

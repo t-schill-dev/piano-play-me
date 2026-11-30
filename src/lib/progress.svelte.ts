@@ -4,15 +4,16 @@
  * The Guest player (and anyone playing before a family code is set) starts fresh and is not saved.
  */
 import { lessonCount, type Song } from './songs';
+import { stickerById } from './stickers';
 
 /** findStars: stars earned in Find the key (Discover). findLevel: the Find level the child said yes to (1 or 2). */
-export interface Saved { stars: Record<string, number[]>; openAll: boolean; findStars: number; findLevel: number; }
+export interface Saved { stars: Record<string, number[]>; openAll: boolean; findStars: number; findLevel: number; stickers: string[]; }
 export type SaveStatus = 'none' | 'loading' | 'saving' | 'saved' | 'offline' | 'error';
 
-export const emptyProgress = (): Saved => ({ stars: {}, openAll: false, findStars: 0, findLevel: 1 });
+export const emptyProgress = (): Saved => ({ stars: {}, openAll: false, findStars: 0, findLevel: 1, stickers: [] });
 
 export function hasStars(s: Saved): boolean {
-  return s.findStars > 0 || s.findLevel > 1 || Object.values(s.stars).some((l) => l.some((n) => n > 0));
+  return s.findStars > 0 || s.findLevel > 1 || s.stickers.length > 0 || Object.values(s.stars).some((l) => l.some((n) => n > 0));
 }
 
 export function mergeProgress(a: Saved, b: Saved): Saved {
@@ -21,13 +22,14 @@ export function mergeProgress(a: Saved, b: Saved): Saved {
     const old = stars[id] ?? [];
     stars[id] = Array.from({ length: Math.max(old.length, list.length) }, (_, i) => Math.max(old[i] ?? 0, list[i] ?? 0));
   }
-  return { stars, openAll: a.openAll || b.openAll, findStars: Math.max(a.findStars, b.findStars), findLevel: Math.max(a.findLevel, b.findLevel) };
+  return { stars, openAll: a.openAll || b.openAll, findStars: Math.max(a.findStars, b.findStars), findLevel: Math.max(a.findLevel, b.findLevel), stickers: Array.from(new Set([...a.stickers, ...b.stickers])) };
 }
 
 /** True when `a` already holds every star in `b`. */
 function covers(a: Saved, b: Saved): boolean {
   if (b.openAll && !a.openAll) return false;
   if (b.findStars > a.findStars || b.findLevel > a.findLevel) return false;
+  if (!b.stickers.every((id) => a.stickers.includes(id))) return false;
   return Object.entries(b.stars).every(([id, list]) => list.every((n, i) => n <= (a.stars[id]?.[i] ?? 0)));
 }
 
@@ -149,6 +151,21 @@ class Progress {
 
   findStars(): number { return this.data.findStars; }
   addFindStar(): void { this.data.findStars += 1; this.changed(); }
+  /** Stars earned so far: lesson stars plus Find stars. */
+  earned(): number { return this.totalStars() + this.data.findStars; }
+  /** Stars spent on stickers. */
+  spent(): number { return this.data.stickers.reduce((n, id) => n + (stickerById(id)?.price ?? 0), 0); }
+  /** Stars the child can spend right now. This is the number shown on screen. */
+  balance(): number { return Math.max(0, this.earned() - this.spent()); }
+  owns(id: string): boolean { return this.data.stickers.includes(id); }
+  /** Buys a sticker if the child owns it not yet and has enough stars. */
+  buySticker(id: string): boolean {
+    const s = stickerById(id);
+    if (!s || this.owns(id) || this.balance() < s.price) return false;
+    this.data.stickers = [...this.data.stickers, id];
+    this.changed();
+    return true;
+  }
   findLevel(): number { return this.data.findLevel; }
   setFindLevel(n: number): void { this.data.findLevel = Math.max(this.data.findLevel, n); this.changed(); }
 

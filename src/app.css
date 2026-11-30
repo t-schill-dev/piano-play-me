@@ -208,3 +208,19 @@ h1 .title { display: flex; align-items: center; gap: 8px; background: none; bord
 .wordmark .w2 { color: #e8821a; }
 .no-flex-gap h1 .title > * { margin-right: 8px; }
 .pill.back { font-weight: 800; padding: 8px 14px; }
+
+/* Star counter and stickers */
+.pill.starcount { font-weight: 800; border-color: #f2d27a; background: #fff8e1; color: #8a5a00; }
+.balance { font-size: 22px; margin: 4px 0 10px; }
+.balance b { font-size: 30px; }
+h3 { margin: 18px 0 8px; }
+.stickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; padding: 6px 2px 10px; }
+.sticker { background: #fff; border: 0; border-radius: 22px; padding: 14px 10px 12px; text-align: center; font: inherit; color: inherit;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--line), 0 6px 10px rgba(38, 48, 67, .12); transform: rotate(var(--rot, 0deg)); }
+.sticker .em { display: block; font-size: 56px; line-height: 1.1; }
+.sticker b { display: block; margin-top: 6px; font-size: 16px; }
+.sticker.shop .price { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #fff8e1; border: 2px solid #f2d27a; font-weight: 800; color: #8a5a00; }
+.sticker.shop:active { transform: rotate(var(--rot, 0deg)) translateY(2px); }
+.sticker.cant { opacity: .55; }
+.sticker.fresh { animation: pop .5s ease-out; }
+@keyframes pop { 0% { transform: scale(.4) rotate(-20deg); } 70% { transform: scale(1.12) rotate(var(--rot, 0deg)); } 100% { transform: scale(1) rotate(var(--rot, 0deg)); } }
