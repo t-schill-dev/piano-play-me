@@ -25,7 +25,7 @@ export interface Store {
   delete(key: string): Promise<unknown>;
 }
 
-export interface Progress { stars: Record<string, number[]>; openAll: boolean; }
+export interface Progress { stars: Record<string, number[]>; openAll: boolean; findStars: number; findLevel: number; }
 
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -62,10 +62,12 @@ function cleanPlayers(v: unknown): Player[] | null {
 
 /** Keep only well-formed star lists: song id -> list of 0..3 per lesson. */
 function cleanProgress(v: unknown): Progress {
-  const out: Progress = { stars: {}, openAll: false };
+  const out: Progress = { stars: {}, openAll: false, findStars: 0, findLevel: 1 };
   if (!v || typeof v !== 'object') return out;
-  const o = v as { stars?: unknown; openAll?: unknown };
+  const o = v as { stars?: unknown; openAll?: unknown; findStars?: unknown; findLevel?: unknown };
   out.openAll = o.openAll === true;
+  if (typeof o.findStars === 'number' && o.findStars > 0) out.findStars = Math.min(100000, Math.floor(o.findStars));
+  if (o.findLevel === 2) out.findLevel = 2; // levels 1 and 2 exist so far
   if (o.stars && typeof o.stars === 'object') {
     for (const [id, list] of Object.entries(o.stars as Record<string, unknown>)) {
       if (!/^[a-z0-9-]{1,40}$/.test(id) || !Array.isArray(list)) continue;
@@ -83,7 +85,7 @@ function merge(a: Progress, b: Progress): Progress {
     const len = Math.max(old.length, list.length);
     stars[id] = Array.from({ length: len }, (_, i) => Math.max(old[i] ?? 0, list[i] ?? 0));
   }
-  return { stars, openAll: a.openAll || b.openAll };
+  return { stars, openAll: a.openAll || b.openAll, findStars: Math.max(a.findStars, b.findStars), findLevel: Math.max(a.findLevel, b.findLevel) };
 }
 
 function validSongs(v: unknown): Song[] | null {

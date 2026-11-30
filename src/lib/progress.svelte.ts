@@ -5,13 +5,14 @@
  */
 import { lessonCount, type Song } from './songs';
 
-export interface Saved { stars: Record<string, number[]>; openAll: boolean; }
+/** findStars: stars earned in Find the key (Discover). findLevel: the Find level the child said yes to (1 or 2). */
+export interface Saved { stars: Record<string, number[]>; openAll: boolean; findStars: number; findLevel: number; }
 export type SaveStatus = 'none' | 'loading' | 'saving' | 'saved' | 'offline' | 'error';
 
-export const emptyProgress = (): Saved => ({ stars: {}, openAll: false });
+export const emptyProgress = (): Saved => ({ stars: {}, openAll: false, findStars: 0, findLevel: 1 });
 
 export function hasStars(s: Saved): boolean {
-  return Object.values(s.stars).some((l) => l.some((n) => n > 0));
+  return s.findStars > 0 || s.findLevel > 1 || Object.values(s.stars).some((l) => l.some((n) => n > 0));
 }
 
 export function mergeProgress(a: Saved, b: Saved): Saved {
@@ -20,12 +21,13 @@ export function mergeProgress(a: Saved, b: Saved): Saved {
     const old = stars[id] ?? [];
     stars[id] = Array.from({ length: Math.max(old.length, list.length) }, (_, i) => Math.max(old[i] ?? 0, list[i] ?? 0));
   }
-  return { stars, openAll: a.openAll || b.openAll };
+  return { stars, openAll: a.openAll || b.openAll, findStars: Math.max(a.findStars, b.findStars), findLevel: Math.max(a.findLevel, b.findLevel) };
 }
 
 /** True when `a` already holds every star in `b`. */
 function covers(a: Saved, b: Saved): boolean {
   if (b.openAll && !a.openAll) return false;
+  if (b.findStars > a.findStars || b.findLevel > a.findLevel) return false;
   return Object.entries(b.stars).every(([id, list]) => list.every((n, i) => n <= (a.stars[id]?.[i] ?? 0)));
 }
 
@@ -144,6 +146,11 @@ class Progress {
   totalStars(): number {
     return Object.values(this.data.stars).flat().reduce((a, b) => a + (b || 0), 0);
   }
+
+  findStars(): number { return this.data.findStars; }
+  addFindStar(): void { this.data.findStars += 1; this.changed(); }
+  findLevel(): number { return this.data.findLevel; }
+  setFindLevel(n: number): void { this.data.findLevel = Math.max(this.data.findLevel, n); this.changed(); }
 
   openAll(): void { this.data.openAll = true; this.changed(); }
   reset(): void { this.data = emptyProgress(); this.replace = true; this.changed(); }

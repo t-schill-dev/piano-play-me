@@ -70,7 +70,7 @@
         <span>{family.showGuest ? 'shown' : 'hidden'}</span></label>
       {#if progress.saving}
         <div class="row" style="margin-top:10px">
-          <button class="pill" onclick={() => progress.openAll()} disabled={progress.data.openAll}>{progress.data.openAll ? `All Adventure places are open for ${family.current?.name}` : `Open all Adventure places for ${family.current?.name}`}</button>
+          <button class="pill" onclick={() => progress.openAll()} disabled={progress.data.openAll}>{progress.data.openAll ? `All lessons are open for ${family.current?.name}` : `Open all lessons for ${family.current?.name}`}</button>
           {#if confirmReset}
             <button class="pill stop" onclick={() => { progress.reset(); confirmReset = false; }}>Yes, erase {family.current?.name}'s stars</button>
             <button class="pill" onclick={() => (confirmReset = false)}>Keep them</button>

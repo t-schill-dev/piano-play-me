@@ -16,5 +16,5 @@
 <div class="tiles">
   <button class="tile" onclick={() => go('discover')}><div class="ico">🔍</div><b>Discover</b><span>Play any key, or find the glowing one</span></button>
   <button class="tile" onclick={() => go('songs')}><div class="ico">🎵</div><b>Play a Song</b><span>Pick a song and play along</span></button>
-  <button class="tile" onclick={() => go('adventure')}><div class="ico">🗺️</div><b>Adventure</b><span>Help Pip and friends, one lesson at a time</span></button>
+  <button class="tile" onclick={() => go('adventure')}><div class="ico">🗺️</div><b>Learn a song</b><span>Help Pip and friends, one lesson at a time</span></button>
 </div>

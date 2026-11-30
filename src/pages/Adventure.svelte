@@ -11,7 +11,7 @@
 </script>
 
 {#if !lang}
-  <h2>🗺️ Adventure: pick a language</h2>
+  <h2>🗺️ Learn a song: pick a language</h2>
   <Pip>Hi, I'm Pip! Which songs shall we learn together?</Pip>
   <div class="cards">
     {#each LANGS as g (g.id)}
@@ -22,7 +22,7 @@
     {/each}
   </div>
 {:else}
-  <h2>🗺️ Adventure: {LANGS.find((g) => g.id === lang)?.title}</h2>
+  <h2>🗺️ Learn a song: {LANGS.find((g) => g.id === lang)?.title}</h2>
   <Pip>
     {#if progress.totalStars() === 0}
       Hi, I'm Pip! I'm a little mouse who lives inside a piano. My friends all need songs. Will you help me learn them?

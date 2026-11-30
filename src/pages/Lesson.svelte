@@ -9,7 +9,7 @@
   let { lang, id, n }: { lang: Lang; id: string; n: number } = $props();
   const path = $derived(adventureSongs(lang));
   const song = $derived(songById(id));
-  // Build once per visit (the "meet the notes" lesson shuffles).
+  // Build once per visit.
   const lessons = $derived(song ? lessonsFor(song) : []);
   const lesson = $derived(lessons[n]);
   const isLast = $derived(n === lessons.length - 1);

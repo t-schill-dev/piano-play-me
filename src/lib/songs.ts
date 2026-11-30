@@ -281,18 +281,11 @@ function breaksFor(phrases: Note[][]): number[] {
 }
 export const songBreaks = (song: Song): number[] => breaksFor(phrasesOf(song));
 
-/** 3-5 lessons per song: meet the notes, 1-3 song parts (each played twice), then the whole song. */
+/** 2-4 lessons per song: 1-3 song parts in order (each played twice), then the whole song. Lesson 1 is always the first part. */
 export function lessonsFor(song: Song): Lesson[] {
   const phrases = phrasesOf(song);
   const all = phrases.flat();
-  const unique = Array.from(new Set(all.map((n) => n.midi))).sort((a, b) => a - b);
-  const shuffled = unique.slice().sort(() => Math.random() - 0.5);
-  const lessons: Lesson[] = [{
-    kind: 'notes', title: 'Meet the notes', icon: '👋',
-    say: `This song uses ${unique.length} notes. Let's find each one on the piano. Play the glowing key!`,
-    notes: unique.concat(shuffled).map((midi) => ({ midi, beats: 1 })),
-    breaks: [0, unique.length],
-  }];
+  const lessons: Lesson[] = [];
   const n = phrases.length;
   const groups = Math.min(3, Math.max(1, Math.ceil(n / 2)));
   const size = Math.ceil(n / groups);
@@ -304,7 +297,9 @@ export function lessonsFor(song: Song): Lesson[] {
     const which = groups === 1 ? 'the' : 'the ' + NAMES[g];
     lessons.push({
       kind: 'part', title: 'Part ' + (g + 1), icon: '🎵',
-      say: `Now let's learn ${which} part of the song. We'll play it two times.`,
+      say: g === 0
+        ? `Let's start with ${groups === 1 ? 'the song' : 'the first part of the song'}. We'll play it two times.`
+        : `Now let's learn ${which} part of the song. We'll play it two times.`,
       notes: part.concat(part),
       breaks: [0, part.length],
     });
@@ -325,7 +320,7 @@ export function lessonCount(song: Song): number {
   const size = Math.ceil(n / groups);
   let real = 0;
   for (let g = 0; g < groups; g++) if (g * size < n) real++;
-  return real + 2;
+  return real + 1;
 }
 
 /** Forgiving stars: finishing always earns at least one. */
