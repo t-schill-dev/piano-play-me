@@ -33,7 +33,7 @@
   </div>
 {:else}
   <h2>{levelInfo.emoji} {levelInfo.title}: {langInfo.title} songs</h2>
-  <p class="lead">Songs with a 🏅 are ones you finished in the Adventure.</p>
+  <p class="lead">Songs with a 🏅 are ones you finished in Learn a song.</p>
   <div class="cards">
     {#each songs as s (s.id)}
       {#if s}

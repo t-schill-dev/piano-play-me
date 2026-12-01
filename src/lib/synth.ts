@@ -59,3 +59,9 @@ export function playNotes(notes: Note[], bpm: number, onStep?: (i: number) => vo
     },
   };
 }
+
+/** One soft piano-ish tone, for tapping a key on the screen. */
+export function playKey(midi: number): void {
+  const c = ac();
+  tone(c, midi, c.currentTime + 0.01, 0.9);
+}

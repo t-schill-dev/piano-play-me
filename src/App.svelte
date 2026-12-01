@@ -10,6 +10,8 @@
   import Adventure from './pages/Adventure.svelte';
   import Journey from './pages/Journey.svelte';
   import Lesson from './pages/Lesson.svelte';
+  import Stickers from './pages/Stickers.svelte';
+  import { progress } from './lib/progress.svelte';
   import GrownUp from './components/GrownUp.svelte';
   import Who from './pages/Who.svelte';
   import { family, avatarColor } from './lib/family.svelte';
@@ -42,6 +44,7 @@
     </div>
     <div class="row">
       {#if family.current}
+        <button class="pill starcount" onclick={() => router.go('stickers')} aria-label="{progress.balance()} stars. Open the sticker shop">⭐ {progress.balance()}</button>
         <button class="pill me" onclick={() => { family.choose(null); router.go(''); }} aria-label="Switch player">
           <span class="mini" style="background: {avatarColor(family.current)}">{family.current.avatar}</span>{family.current.name}
         </button>
@@ -69,6 +72,7 @@
     {:else if r.name === 'play'}<PlaySong id={r.params[0]} lang={asLang(r.params[1])} />
     {:else if r.name === 'adventure'}<Adventure />
     {:else if r.name === 'journey'}<Journey lang={asLang(r.params[0]) ?? 'en'} id={r.params[1]} />
+    {:else if r.name === 'stickers'}<Stickers />
     {:else if r.name === 'lesson'}<Lesson lang={asLang(r.params[0]) ?? 'en'} id={r.params[1]} n={Number(r.params[2]) || 0} />
     {:else}<Home />
     {/if}

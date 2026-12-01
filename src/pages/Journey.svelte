@@ -3,7 +3,7 @@
   import { adventureSongs, type Lang } from '../lib/lists';
   import { progress } from '../lib/progress.svelte';
   import { router } from '../lib/router.svelte';
-  import Pip from '../components/Pip.svelte';
+  import Say from '../components/Say.svelte';
 
   let { lang, id }: { lang: Lang; id: string } = $props();
   const path = $derived(adventureSongs(lang));
@@ -16,7 +16,7 @@
   <p>This place isn't open yet. <button class="pill" onclick={() => router.go('adventure/' + lang)}>Back to the map</button></p>
 {:else}
   <h2>{song.emoji} {titleIn(song, lang)}</h2>
-  <Pip>{progress.songDone(song) ? song.done + ' You can play this song any time in Play a Song.' : song.intro}</Pip>
+  <Say>{progress.songDone(song) ? song.done + ' You can play this song any time in Play a Song.' : song.intro}</Say>
   <div class="path">
     {#each lessons as l, i (i)}
       {@const open = progress.lessonUnlocked(song.id, i)}

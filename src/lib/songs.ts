@@ -44,7 +44,7 @@ export const SONGS: Song[] = [
     id: 'buns', title: 'Hot Cross Buns', emoji: '🥐', bpm: 96,
     notes: 'E D C:2 | E D C:2 | C:0.5 C:0.5 C:0.5 C:0.5 D:0.5 D:0.5 D:0.5 D:0.5 | E D C:2',
     place: "Bea's Bakery", friend: 'Bea the Bear',
-    intro: "Bea the Bear's oven only gets warm when someone plays a happy tune. Can you help Pip learn it?",
+    intro: "Bea the Bear's oven only gets warm when someone plays a happy tune. Can you learn it and play it for Bea?",
     done: 'The oven is warm and the buns smell yummy. Bea gives you a bun with a big smile!'
   },
   {
@@ -92,9 +92,9 @@ export const SONGS: Song[] = [
   {
     id: 'row', title: 'Row, Row, Row Your Boat', emoji: '🚣', bpm: 96,
     notes: 'C:1.5 C:1.5 C D:0.5 E:1.5 | E D:0.5 E F:0.5 G:3 | C5:0.5 C5:0.5 C5:0.5 G:0.5 G:0.5 G:0.5 E:0.5 E:0.5 E:0.5 C:0.5 C:0.5 C:0.5 | G F:0.5 E D:0.5 C:3',
-    place: 'Gentle River', friend: 'Pip',
-    intro: 'Pip wants to row a little boat down Gentle River. A rowing song keeps the oars in time.',
-    done: 'Pip rows all the way down the river, singing your song. What a lovely trip!'
+    place: 'Gentle River', friend: 'the Rowing Friends',
+    intro: 'A little boat wants to row down Gentle River. A rowing song keeps the oars in time.',
+    done: 'The little boat rows all the way down the river, singing your song. What a lovely trip!'
   },
   // German children's songs (traditional / public domain).
   {
@@ -115,7 +115,7 @@ export const SONGS: Song[] = [
     id: 'stille', title: 'Stille Nacht', emoji: '🕯️', bpm: 96,
     notes: 'D:1.5 E:0.5 D B3:3 | D:1.5 E:0.5 D B3:3 | A:2 A F#:3 | G:2 G D:3 | E:2 E G:1.5 F#:0.5 E | D:1.5 E:0.5 D B3:3 | E:2 E G:1.5 F#:0.5 E | D:1.5 E:0.5 D B3:3 | A:2 A C5:1.5 A:0.5 F# | G:3 B:3 | G:1.5 D:0.5 B3 D:1.5 C:0.5 A3 | G3:6',
     place: 'Winter Village', friend: 'the Village',
-    intro: 'It is a quiet winter night in the village, and everyone would love a calm song. This one has a black key in it: F sharp. Pip will show you where it is.',
+    intro: 'It is a quiet winter night in the village, and everyone would love a calm song. This one has a black key in it: F sharp. Find it on your piano.',
     done: 'The candles glow and the whole village listens. What a peaceful song you played.'
   },
   // More German songs. Notes written from memory: check by ear.
@@ -140,17 +140,17 @@ export const SONGS: Song[] = [
     intro: 'The baker is making a cake, and the oven needs a rhythm to bake it just right.',
     done: 'The cake is golden and warm. Everyone gets a slice, and the baker says thank you!' },
   { id: 'fuchs', title: 'Fuchs, du hast die Gans gestohlen', emoji: '🦊', bpm: 96,
-    notes: 'G G A G F E D:2 | C C D E F E D:2 | G G A G F E D:2 | C D E D C:4',
+    notes: 'C D E F G G G G A F C5 A G:4 | A F C5 A G:4 G F F F F E E E | E D E D C E G:2 G F F F | E E E E E D E D C:4',
     place: 'Goose Farm', friend: 'the Fox',
     intro: 'A sly fox sneaked into Goose Farm. The geese want their song back, so play it loudly!',
     done: 'The fox runs away and the geese honk happily. Everyone is safe again.' },
   { id: 'voegel', title: 'Alle Vögel sind schon da', emoji: '🐥', bpm: 104,
-    notes: 'E E F G G F E D | C C D E E D D:2 | E E F G G F E D | C C D E D C C:2',
+    notes: 'C:1.5 E:0.5 G:1 C5:1 | A:1 A:0.5 G:0.5 G:2 | F:1.5 G:0.5 E:1 C:1 | G:2 C:2 | G:1 G:1 F:1 F:1 | E:1 G:0.5 E:0.5 G:2 | G:1 G:1 F:1 F:1 | E:1 G:0.5 E:0.5 G:2 | C:1.5 E:0.5 G:1 C5:1 | F:1 A:0.5 G:0.5 G:2 | G:1.5 G:0.5 E:1 C:1 | G:2 C:2',
     place: "Birds' Garden", friend: 'the Birds',
     intro: 'All the birds have come to the garden, but one is still missing. Let us sing to call them back.',
     done: 'All the birds are here, singing and flapping their wings. What a happy garden!' },
   { id: 'maennlein', title: 'Ein Männlein steht im Walde', emoji: '🍄', bpm: 100,
-    notes: 'C D E F G:2 | G A G F E:2 | C D E F G:2 | G A G F E:2 | C:4',
+    notes: 'A3:1 D E F# G A:2 B G F#:2 E:2 D:3 A3:1 | D E F# G A:2 B G F#:2 E:2 D:4 | A:1.5 G:0.5 F#:1 A:1 G:1 F#:1 E:2 A:1.5 G:0.5 F#:1 A:1 G:1 F#:1 E:2 | D E F# G A:2 B G F#:2 E:2 D:4',
     place: 'Forest Clearing', friend: 'the Little Man',
     intro: 'A little man stands very still in the forest clearing. Will you play his song so he can wave hello?',
     done: 'The little man waves and smiles at you. He is happy to have a new friend.' },
@@ -160,12 +160,12 @@ export const SONGS: Song[] = [
     intro: 'A bird flies up to Bird Hill with a message. Play its song so it can deliver the message.',
     done: 'The bird sings its message, and everyone on the hill smiles. Flap, flap, goodbye!' },
   { id: 'oma', title: 'Meine Oma fährt im Hühnerstall Motorrad', emoji: '🛵', bpm: 116,
-    notes: 'G G G A G:2 | C C C D C:2 | G G G A G:2 | E D C:4',
+    notes: 'D:0.5 D:0.5 B:0.5 A:0.5 G:0.5 F#:0.5 C5:0.5 C5:0.5 B:0.5 A:0.5 G:2 D:1 E:1 | D:2 C:1 G:1 D:2 B3:1 D:0.5 D:0.5 B:0.5 A:0.5 G:0.5 F#:0.5 C5:0.5 C5:0.5 B:0.5 A:0.5 | D:2 B3:1 D:0.5 D:0.5 E:0.5 E:0.5 E:0.5 E:0.5 F#:0.5 F#:0.5 E:0.5 F#:0.5 G:4',
     place: 'Chicken Farm', friend: 'Grandma',
     intro: 'Grandma is riding her motorbike through the chicken house! Play her song so she can slow down.',
     done: 'Brrrm! Grandma waves from her motorbike and the chickens cluck along. What a ride!' },
   { id: 'tannenbaum', title: 'O Tannenbaum', emoji: '🎄', bpm: 92,
-    notes: 'C F F F A G:2 | C F F F A G:2 | C D E F G:2 | A G F E D:2 | C:4',
+    notes: 'C:1 F:0.5 F:0.5 F:1 G:1 A:0.5 A:0.5 A:1.5 A:0.5 G:0.5 A:0.5 B:1 E:1 | G:1 F:1.5 C:0.5 C:0.5 A:0.5 D:1.5 C:0.5 C:0.5 D:0.5 B:1.5 B:0.5 | B:0.5 G:0.5 B:1.5 B:0.5 G:0.5 F:0.5 A:1 C:1 F:0.5 F:0.5 F:1 G:1 | A:0.5 A:0.5 A:1.5 A:0.5 G:0.5 A:0.5 B:1 E:1 G:1 F:2',
     place: 'Christmas Hill', friend: 'the Little Tree',
     intro: 'The little fir tree on Christmas Hill wants to sparkle, but it needs a song to shine.',
     done: 'The tree glows with lights and stars. Oh, what a beautiful tree!' },
@@ -175,12 +175,12 @@ export const SONGS: Song[] = [
     intro: 'The children are waiting at Candy Cottage. Play their song and they will come in to see the sweets.',
     done: 'The children come in, and they all smile at the sweet treats. What a warm welcome!' },
   { id: 'mond', title: 'Der Mond ist aufgegangen', emoji: '🌕', bpm: 92,
-    notes: 'C D E F G:2 | A G F E D:2 | C D E F G:2 | A G F E D C:4',
+    notes: 'C:1 D C F E G:2 C E E E A G | G:2 E E E E F E D:3 C | D C F E D:2 C E E E A G | G:2 E E E E F E D D C:4',
     place: 'Moonrise Hill', friend: 'the Moon',
     intro: 'The moon has just risen over Moonrise Hill. It likes to hear a calm song before bedtime.',
     done: 'The moon glows softly over the hill, and the whole sky feels calm. Good night, moon.' },
   { id: 'sternlein', title: 'Weißt du, wieviel Sternlein stehen', emoji: '✨', bpm: 92,
-    notes: 'C C G G A A G:2 | F F E E D D C:2 | G G F F E E D:2 | G G F F E E D:2 | C C G G A A G:2 | F F E E D D C:2',
+    notes: 'C:0.5 D:0.5 E:1 E:1 F:0.5 D:0.5 A:0.5 G:0.5 G:1 E:0.5 G:0.5 | G:0.5 F:0.5 F:1 G:0.5 F:0.5 E:2 C:0.5 D:0.5 E:1 E:1 F:0.5 D:0.5 | A:0.5 G:0.5 G:1 E:0.5 G:0.5 G:0.5 F:0.5 F:1 G:0.5 F:0.5 E:2 G:0.5 E:0.5 | G:0.5 F:0.5 D:1 A:0.5 F:0.5 F:0.5 E:0.5 E:1 C:0.5 D:0.5 E:1 E:1 F:0.5 D:0.5 | G:0.5 F:0.5 D:1 A:0.5 F:0.5 F:0.5 E:0.5 E:1 C:0.5 D:0.5 E:1 E:1 F:0.5 D:0.5 | B:0.5 A:0.5 G:1 E:0.5 G:0.5 G:0.5 F:0.5 F:1 G:0.5 F:0.5 C:3',
     place: 'Night Sky Park', friend: 'the Stars',
     intro: 'The stars in Night Sky Park are hard to count tonight. Play their song and let them shine.',
     done: 'The stars twinkle all over the park. How many can you see now?' },
@@ -281,18 +281,11 @@ function breaksFor(phrases: Note[][]): number[] {
 }
 export const songBreaks = (song: Song): number[] => breaksFor(phrasesOf(song));
 
-/** 3-5 lessons per song: meet the notes, 1-3 song parts (each played twice), then the whole song. */
+/** 2-4 lessons per song: 1-3 song parts in order (each played twice), then the whole song. Lesson 1 is always the first part. */
 export function lessonsFor(song: Song): Lesson[] {
   const phrases = phrasesOf(song);
   const all = phrases.flat();
-  const unique = Array.from(new Set(all.map((n) => n.midi))).sort((a, b) => a - b);
-  const shuffled = unique.slice().sort(() => Math.random() - 0.5);
-  const lessons: Lesson[] = [{
-    kind: 'notes', title: 'Meet the notes', icon: '👋',
-    say: `This song uses ${unique.length} notes. Let's find each one on the piano. Play the glowing key!`,
-    notes: unique.concat(shuffled).map((midi) => ({ midi, beats: 1 })),
-    breaks: [0, unique.length],
-  }];
+  const lessons: Lesson[] = [];
   const n = phrases.length;
   const groups = Math.min(3, Math.max(1, Math.ceil(n / 2)));
   const size = Math.ceil(n / groups);
@@ -304,7 +297,9 @@ export function lessonsFor(song: Song): Lesson[] {
     const which = groups === 1 ? 'the' : 'the ' + NAMES[g];
     lessons.push({
       kind: 'part', title: 'Part ' + (g + 1), icon: '🎵',
-      say: `Now let's learn ${which} part of the song. We'll play it two times.`,
+      say: g === 0
+        ? `Let's start with ${groups === 1 ? 'the song' : 'the first part of the song'}. We'll play it two times.`
+        : `Now let's learn ${which} part of the song. We'll play it two times.`,
       notes: part.concat(part),
       breaks: [0, part.length],
     });
@@ -325,7 +320,7 @@ export function lessonCount(song: Song): number {
   const size = Math.ceil(n / groups);
   let real = 0;
   for (let g = 0; g < groups; g++) if (g * size < n) real++;
-  return real + 2;
+  return real + 1;
 }
 
 /** Forgiving stars: finishing always earns at least one. */
