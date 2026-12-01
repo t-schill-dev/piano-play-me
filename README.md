@@ -5,7 +5,7 @@ A web app that helps a child learn simple songs on a real acoustic piano. The iP
 ## Modes
 - **Discover**: "Just play" lights up whatever key you play. "Find the key" makes one key glow and cheers when you find it.
 - **Play a Song**: pick one of 16 public-domain songs, including German children's songs (Alle meine Entchen, Hänschen klein, Bruder Jakob, Guten Abend gut' Nacht, Stille Nacht). Coloured note bubbles show the tune, the next key glows, and the app waits for the right note. "Listen first" plays the tune (the mic ignores it while it plays).
-- **Learn a song**: Pip the piano mouse helps friends who need songs. Each song has 2–4 lessons. The first lesson is always the first part of the song. You learn the song in parts (each part played twice), then play the whole song. Lessons earn 1–3 stars and unlock one after another. Every song is open from the start, and finishing a song adds a 🏅 to it.
+- **Learn a song**: Friends who need songs ask you for help. Each song has 2–4 lessons. The first lesson is always the first part of the song. You learn the song in parts (each part played twice), then play the whole song. Lessons earn 1–3 stars and unlock one after another. Every song is open from the start, and finishing a song adds a 🏅 to it.
 - **Stickers**: the ⭐ counter in the header shows the stars a child can spend (lesson stars plus Find stars, minus what they spent). The Stickers page has a shop and a sticker page with the stickers the child owns. Owned stickers are saved with the player.
 
 Every screen fits the iPad without scrolling: the piano takes whatever space is left, and long songs show two rows of notes at a time.

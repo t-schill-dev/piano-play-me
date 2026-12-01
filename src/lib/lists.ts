@@ -26,7 +26,7 @@ export const LISTS: Record<Level, Record<Lang, string[]>> = {
   },
   challenging: {
     en: ['bridge', 'row', 'jacques', 'jingle', 'bingo', 'macdonald'],
-    de: ['jacques', 'fuchs', 'voegel', 'butzemann', 'vogel', 'oma'],
+    de: ['jacques', 'fuchs', 'voegel', 'maennlein', 'vogel', 'oma'],
   },
   hard: {
     en: ['shenandoah', 'birthday', 'saints', 'yankee', 'wishyou', 'grace'],

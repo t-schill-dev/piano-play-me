@@ -44,7 +44,7 @@ export const SONGS: Song[] = [
     id: 'buns', title: 'Hot Cross Buns', emoji: '🥐', bpm: 96,
     notes: 'E D C:2 | E D C:2 | C:0.5 C:0.5 C:0.5 C:0.5 D:0.5 D:0.5 D:0.5 D:0.5 | E D C:2',
     place: "Bea's Bakery", friend: 'Bea the Bear',
-    intro: "Bea the Bear's oven only gets warm when someone plays a happy tune. Can you help Pip learn it?",
+    intro: "Bea the Bear's oven only gets warm when someone plays a happy tune. Can you learn it and play it for Bea?",
     done: 'The oven is warm and the buns smell yummy. Bea gives you a bun with a big smile!'
   },
   {
@@ -92,9 +92,9 @@ export const SONGS: Song[] = [
   {
     id: 'row', title: 'Row, Row, Row Your Boat', emoji: '🚣', bpm: 96,
     notes: 'C:1.5 C:1.5 C D:0.5 E:1.5 | E D:0.5 E F:0.5 G:3 | C5:0.5 C5:0.5 C5:0.5 G:0.5 G:0.5 G:0.5 E:0.5 E:0.5 E:0.5 C:0.5 C:0.5 C:0.5 | G F:0.5 E D:0.5 C:3',
-    place: 'Gentle River', friend: 'Pip',
-    intro: 'Pip wants to row a little boat down Gentle River. A rowing song keeps the oars in time.',
-    done: 'Pip rows all the way down the river, singing your song. What a lovely trip!'
+    place: 'Gentle River', friend: 'the Rowing Friends',
+    intro: 'A little boat wants to row down Gentle River. A rowing song keeps the oars in time.',
+    done: 'The little boat rows all the way down the river, singing your song. What a lovely trip!'
   },
   // German children's songs (traditional / public domain).
   {
@@ -115,7 +115,7 @@ export const SONGS: Song[] = [
     id: 'stille', title: 'Stille Nacht', emoji: '🕯️', bpm: 96,
     notes: 'D:1.5 E:0.5 D B3:3 | D:1.5 E:0.5 D B3:3 | A:2 A F#:3 | G:2 G D:3 | E:2 E G:1.5 F#:0.5 E | D:1.5 E:0.5 D B3:3 | E:2 E G:1.5 F#:0.5 E | D:1.5 E:0.5 D B3:3 | A:2 A C5:1.5 A:0.5 F# | G:3 B:3 | G:1.5 D:0.5 B3 D:1.5 C:0.5 A3 | G3:6',
     place: 'Winter Village', friend: 'the Village',
-    intro: 'It is a quiet winter night in the village, and everyone would love a calm song. This one has a black key in it: F sharp. Pip will show you where it is.',
+    intro: 'It is a quiet winter night in the village, and everyone would love a calm song. This one has a black key in it: F sharp. Find it on your piano.',
     done: 'The candles glow and the whole village listens. What a peaceful song you played.'
   },
   // More German songs. Notes written from memory: check by ear.
@@ -149,11 +149,11 @@ export const SONGS: Song[] = [
     place: "Birds' Garden", friend: 'the Birds',
     intro: 'All the birds have come to the garden, but one is still missing. Let us sing to call them back.',
     done: 'All the birds are here, singing and flapping their wings. What a happy garden!' },
-  { id: 'butzemann', title: 'Es tanzt ein Bi-Ba-Butzemann', emoji: '🕺', bpm: 100,
-    notes: 'C:1 F F A A A A F F G G C C | F:1 F:0.5 A:0.5 C5:1 C:1 F F C5 C5 A A F F | G G C C F:3 A:1 G:1.5 A:0.5 Bb:1 G:1 | F:1.5 G:0.5 A:1 G:1 G:1.5 A:0.5 Bb:1 G:1 A:1.5 Bb:0.5 C5:1 C:1 | F F C5 C5 A A F F G G C C F:4',
-    place: 'Bi-Ba House', friend: 'the Butzemann',
-    intro: 'A jolly little Butzemann is dancing all around our house. Will you play his song so he can dance with us?',
-    done: 'The Butzemann twirls, bows, and dances off with a wave. Bi-ba-bum!' },
+  { id: 'maennlein', title: 'Ein Männlein steht im Walde', emoji: '🍄', bpm: 100,
+    notes: 'A3:1 D E F# G A:2 B G F#:2 E:2 D:3 A3:1 | D E F# G A:2 B G F#:2 E:2 D:4 | A:1.5 G:0.5 F#:1 A:1 G:1 F#:1 E:2 A:1.5 G:0.5 F#:1 A:1 G:1 F#:1 E:2 | D E F# G A:2 B G F#:2 E:2 D:4',
+    place: 'Forest Clearing', friend: 'the Little Man',
+    intro: 'A little man stands very still in the forest clearing. Will you play his song so he can wave hello?',
+    done: 'The little man waves and smiles at you. He is happy to have a new friend.' },
   { id: 'vogel', title: 'Kommt ein Vogel geflogen', emoji: '🕊️', bpm: 100,
     notes: 'G G A G F E D:2 | C C D E D C:2 | G G A G F E D:2 | C E G:4',
     place: 'Bird Hill', friend: 'the Bird',

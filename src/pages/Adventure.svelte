@@ -3,7 +3,7 @@
   import { progress } from '../lib/progress.svelte';
   import { router } from '../lib/router.svelte';
   import { LANGS, asLang, adventureSongs } from '../lib/lists';
-  import Pip from '../components/Pip.svelte';
+  import Say from '../components/Say.svelte';
 
   const lang = $derived(asLang(router.route.params[0]));
   const path: Song[] = $derived(lang ? adventureSongs(lang) : []);
@@ -12,7 +12,7 @@
 
 {#if !lang}
   <h2>🗺️ Learn a song: pick a language</h2>
-  <Pip>Hi, I'm Pip! Which songs shall we learn together?</Pip>
+  <Say>Hi! Which songs shall we learn together?</Say>
   <div class="cards">
     {#each LANGS as g (g.id)}
       <button class="card" onclick={() => router.go('adventure/' + g.id)}>
@@ -23,13 +23,13 @@
   </div>
 {:else}
   <h2>🗺️ Learn a song: {LANGS.find((g) => g.id === lang)?.title}</h2>
-  <Pip>
+  <Say>
     {#if progress.earned() === 0}
-      Hi, I'm Pip! I'm a little mouse who lives inside a piano. My friends all need songs. Will you help me learn them?
+      Hi! Some friends need songs. Will you help me learn them?
     {:else}
       Welcome back! You have {progress.balance()} stars. Where shall we go next?
     {/if}
-  </Pip>
+  </Say>
   {#if !progress.saving}
     <p class="muted small" style="margin:0 0 8px">Playing as Guest, so stars are not saved. To keep stars, pick or add a player.</p>
   {:else if progress.status === 'offline'}

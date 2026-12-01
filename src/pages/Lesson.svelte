@@ -4,7 +4,7 @@
   import { progress } from '../lib/progress.svelte';
   import { router } from '../lib/router.svelte';
   import NoteRunner from '../components/NoteRunner.svelte';
-  import Pip from '../components/Pip.svelte';
+  import Say from '../components/Say.svelte';
 
   let { lang, id, n }: { lang: Lang; id: string; n: number } = $props();
   const path = $derived(adventureSongs(lang));
@@ -17,8 +17,8 @@
   let runKey = $state(0);
 
   const PRAISE = [
-    'Pip does a happy little dance. You learned it!',
-    'Wonderful! Pip claps her tiny paws.',
+    'Hooray! You learned it!',
+    'Wonderful! You are getting better every time.',
     'You did it! Every lesson makes your fingers smarter.',
   ];
 
@@ -40,7 +40,7 @@
       <div class="finish">
         <div class="big">{isLast ? 'You can play ' + titleIn(song, lang) + '! 🏅' : 'Lesson done! 🎉'}</div>
         <div class="stars">{'⭐'.repeat(earned)}</div>
-        <Pip>{isLast ? song.done : PRAISE[n % PRAISE.length]}</Pip>
+        <Say>{isLast ? song.done : PRAISE[n % PRAISE.length]}</Say>
         <div class="row center">
           {#if !isLast}
             <button class="pill go" onclick={() => router.go(`lesson/${lang}/${id}/${n + 1}`)}>Next lesson ▶</button>
@@ -52,7 +52,7 @@
         </div>
       </div>
     {:else}
-      <Pip>{lesson.say}</Pip>
+      <Say>{lesson.say}</Say>
       {#key `${id}/${n}/${runKey}`}
         <NoteRunner notes={lesson.notes} bpm={song.bpm} breaks={lesson.breaks}
           repeatAt={lesson.kind === 'part' ? lesson.notes.length / 2 : null} ondone={done} />

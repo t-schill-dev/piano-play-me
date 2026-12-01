@@ -2,7 +2,6 @@
 export interface Sticker { id: string; emoji: string; name: string; price: number; }
 
 export const STICKERS: Sticker[] = [
-  { id: 'pip', emoji: '🐭', name: 'Pip the mouse', price: 5 },
   { id: 'chick', emoji: '🐥', name: 'Little Chick', price: 5 },
   { id: 'bee', emoji: '🐝', name: 'Busy Bee', price: 5 },
   { id: 'frog', emoji: '🐸', name: 'Happy Frog', price: 5 },

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { STICKERS, type Sticker } from '../lib/stickers';
   import { progress } from '../lib/progress.svelte';
-  import Pip from '../components/Pip.svelte';
+  import Say from '../components/Say.svelte';
 
   let confirming = $state<Sticker | null>(null);
   let gotId = $state<string | null>(null);
@@ -18,13 +18,13 @@
 
 <h2>⭐ Stickers</h2>
 <div class="balance" aria-live="polite">You have <b>{progress.balance()}</b> ⭐ to spend</div>
-<Pip>
+<Say>
   {#if gotId}
     You got a new sticker! It is on your sticker page. 🎉
   {:else}
     You earn stars when you find keys and learn songs. Spend them on stickers!
   {/if}
-</Pip>
+</Say>
 {#if !progress.saving}
   <p class="muted small" style="margin:0 0 8px">Playing as Guest, so stickers are not saved. To keep them, pick or add a player.</p>
 {/if}

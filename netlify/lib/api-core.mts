@@ -108,10 +108,12 @@ export async function handle(req: Request, store: Store, adminKey: string | unde
 
   if (path === '/api/songs') {
     if (req.method === 'GET') {
+      // Built-in songs always win, so a note fix in the app reaches every device. Stored songs
+      // only add songs the app does not have.
       const stored = validSongs(await store.get('songs', { type: 'json' })) ?? [];
-      const missing = SONGS.filter((b) => !stored.some((s) => s.id === b.id));
-      const songs = [...stored, ...missing];
-      if (missing.length) await store.setJSON('songs', songs);
+      const extra = stored.filter((s) => !SONGS.some((b) => b.id === s.id));
+      const songs = [...SONGS, ...extra];
+      if (JSON.stringify(songs) !== JSON.stringify(stored)) await store.setJSON('songs', songs);
       return json({ songs });
     }
     if (req.method === 'PUT') {
